@@ -1,7 +1,12 @@
 package Buscaminas;
 
+import controlador.ControladorJuego;
+import modelo.Jugable;
+
 public class Buscaminas {
     public static void main(String[] args) {
-        System.out.println("Proyecto Buscaminas iniciado");
+
+        Jugable juego = new ControladorJuego();
+        juego.iniciar();
     }
 }
