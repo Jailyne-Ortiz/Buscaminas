@@ -1,6 +1,9 @@
 package modelo;
 
 public class Casilla extends Celda {
+
+    private static final long serialVersionUID = 1L;
+
     private boolean mina;
     private int minasAlrededor;
 
@@ -33,4 +36,4 @@ public class Casilla extends Celda {
 
         return minasAlrededor + " ";
     }
-  }
+}

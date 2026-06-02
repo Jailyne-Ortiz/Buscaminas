@@ -1,6 +1,11 @@
 package modelo;
 
-public class Celda {
+import java.io.Serializable;
+
+public class Celda implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     protected boolean descubierta;
     protected boolean marcada;
 
