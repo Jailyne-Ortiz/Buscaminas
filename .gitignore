@@ -1,2 +1,22 @@
-/bin/
+# Archivos compilados
+bin/
 *.class
+
+# Archivos de IDE
+.classpath
+.project
+.settings/
+bin/
+.metadata
+
+# Carpetas de otros IDEs
+.vscode/
+.idea/
+*.iml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
