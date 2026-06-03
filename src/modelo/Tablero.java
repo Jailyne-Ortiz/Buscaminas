@@ -1,13 +1,15 @@
 package modelo;
 
+import java.io.Serializable;
 import java.util.Random;
 
-public class Tablero {
+public class Tablero implements Serializable {
+    private static final long serialVersionUID = 1L;
     private Casilla[][] tablero;
     private final int FILAS = 10;
     private final int COLUMNAS = 10;
     private final int MINAS = 10;
-    
+
     public Tablero() {
         tablero = new Casilla[FILAS][COLUMNAS];
         inicializarTablero();
@@ -37,7 +39,7 @@ public class Tablero {
     }
 
     private boolean esValida(int fila, int columna) {
-          return fila >= 0 &&fila < FILAS &&columna >= 0 &&columna < COLUMNAS;
+        return fila >= 0 && fila < FILAS && columna >= 0 && columna < COLUMNAS;
     }
 
     private void calcularMinasAlrededor() {
@@ -48,14 +50,13 @@ public class Tablero {
                     for (int y = -1; y <= 1; y++) {
                         int nuevaFila = i + x;
                         int nuevaColumna = j + y;
-                        if (esValida(nuevaFila,nuevaColumna)) {
+                        if (esValida(nuevaFila, nuevaColumna)) {
                             if (tablero[nuevaFila][nuevaColumna].tieneMina()) {
                                 contador++;
                             }
                         }
                     }
                 }
-
                 if (tablero[i][j].tieneMina()) {
                     contador--;
                 }
@@ -64,17 +65,18 @@ public class Tablero {
         }
     }
 
-    public boolean descubrirCasilla(int fila, int columna) {
+    public boolean descubrirCasilla(int fila, int columna) throws CasillaYaDescubiertaException {
         Casilla casilla = tablero[fila][columna];
         if (casilla.isDescubierta()) {
-            System.out.println("La casilla ya fue descubierta.");
-            return true;
+            throw new CasillaYaDescubiertaException("La casilla ya fue descubierta.");
         }
+
         casilla.descubrir();
         if (casilla.tieneMina()) {
             return false;
         }
-        if (casilla.getMinasAlrededor()== 0) {
+
+        if (casilla.getMinasAlrededor() == 0) {
             descubrirAutomaticamente(fila, columna);
         }
         return true;
@@ -87,9 +89,9 @@ public class Tablero {
                 int nuevaColumna = columna + y;
                 if (esValida(nuevaFila, nuevaColumna)) {
                     Casilla casilla = tablero[nuevaFila][nuevaColumna];
-                    if (!casilla.isDescubierta () && ! casilla.tieneMina()) {
+                    if (!casilla.isDescubierta() && !casilla.tieneMina()) {
                         casilla.descubrir();
-                        if (casilla.getMinasAlrededor () == 0) {
+                        if (casilla.getMinasAlrededor() == 0) {
                             descubrirAutomaticamente(nuevaFila, nuevaColumna);
                         }
                     }
@@ -112,14 +114,13 @@ public class Tablero {
                 }
             }
         }
-
-        return casillasDescubiertas  == (FILAS * COLUMNAS) - MINAS;
+        return casillasDescubiertas == (FILAS * COLUMNAS) - MINAS;
     }
 
     public int contarMinas() {
         int total = 0;
         for (int i = 0; i < FILAS; i++) {
-            for (int j = 0;  j < COLUMNAS; j++) {
+            for (int j = 0; j < COLUMNAS; j++) {
                 if (tablero[i][j].tieneMina()) {
                     total++;
                 }
@@ -127,11 +128,11 @@ public class Tablero {
         }
         return total;
     }
-    
+
     public Casilla getCasilla(int fila, int columna) {
         return tablero[fila][columna];
     }
-    
+
     public int getFilas() {
         return FILAS;
     }
